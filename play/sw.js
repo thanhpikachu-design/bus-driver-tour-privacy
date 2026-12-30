@@ -1,7 +1,7 @@
 // Offline cache and single-reload updates for the web build.
 // Server provides: ban.txt (build id), tep.json ({ban, trang, t: {path: [size, hash12, 1]}}).
 'use strict';
-const TEN = 'bdt', BAN = '1.0.0-b21d426f4d', CHO_HOI = 2500, CHO_LAY = 5000;
+const TEN = 'bdt', BAN = '1.0.1-18cc759df2', CHO_HOI = 2500, CHO_LAY = 5000;
 const G = new URL('./', location).href, SO = TEN + '.so', KHO = TEN + '.kho';
 const KIEU = {
   js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', json: 'application/json',
