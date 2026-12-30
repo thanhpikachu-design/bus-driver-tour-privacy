@@ -1,277 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Bus Tour" />
-  <meta name="theme-color" content="#1b2838" />
-  <meta name="app-version" content="bdt-0.1.0-20261230" />
-  <link rel="icon" type="image/png" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-180.png" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <title>Bus Driver Tour: Parking Game</title>
-  <script>if ("standalone" in navigator) document.documentElement.classList.add("ios");</script>
-  <link rel="stylesheet" href="./styles.css" />
-</head>
-<body data-screen="home">
-  <!-- iOS 26/27 Top Status-Bar Tint Anchor (web-them-man-hinh-iphone standard) -->
-  <div id="edge" aria-hidden="true"></div>
-  <!-- 3D Miniature Diorama WebGL Viewport -->
-  <canvas id="diorama-canvas"></canvas>
-
-  <!-- Floating 3D-Projected Centimetre Clearance Tag (sono-kado signature juice!) -->
-  <div id="floating-gap-tag" class="gap-tag hidden" data-sev="safe">18 cm</div>
-
-  <!-- 3D World-Projected Floating Score & Near-Miss Popups -->
-  <div id="pops-layer" class="pops-layer"></div>
-
-  <!-- Physical Cab-View Dual Rear-View Wing Mirror Housings (unobstructed below top HUD!) -->
-  <div id="cab-mirrors-frame" class="cab-mirrors-frame hidden">
-    <div id="mir-left" class="wing-mirror-bezel"><span class="mir-cap">L</span></div>
-    <div id="mir-right" class="wing-mirror-bezel"><span class="mir-cap">R · KERB</span></div>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,interactive-widget=overlays-content">
+<title>Bus Driver Tour: Parking Game</title>
+<meta name="description" content="Drive multi-stop city bus routes across Lisbon, Naples, Jaipur, Cartagena and Bangkok. Keep fragile cargo steady, kneel at the kerb, and collect Grandpa Teo's postcards.">
+<meta name="theme-color" content="#FFF6E0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bus Driver Tour"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="font/nunito-vua.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/nunito-dam.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="game.css"><meta name="app-version" content="0.1.0-9e2ddeb4fb">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon_180.png"><link rel="apple-touch-icon" href="icon_180.png">
+<script src="them-man-hinh.js" defer></script>
+<script>(function(){if(!('serviceWorker'in navigator))return;var B='0.1.0-9e2ddeb4fb',K='bdt.doi',S=navigator.serviceWorker,reg=null,moi=false,doi=false,hl=0,dg=false,G=new URL('./',location.href).href.split(/[?#]/)[0];function nho(k,v){try{if(v===undefined)return sessionStorage.getItem(k);v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,String(v))}catch(e){return null}}function ask(m,ms){return new Promise(function(ok){var w=reg&&reg.active;if(!w)return ok({});var c=new MessageChannel(),h=setTimeout(function(){ok({})},ms||30000);c.port1.onmessage=function(e){clearTimeout(h);ok(e.data||{})};w.postMessage(m,[c.port2])})}function used(){try{return Array.from(new Set(performance.getEntriesByType('resource').map(function(r){return r.name.split(/[?#]/)[0]}).filter(function(u){return u.indexOf(G)===0}).map(function(u){return u.slice(G.length)})))}catch(e){return[]}}function reload(){if(doi||Date.now()-(+nho(K)||0)<60000)return;doi=true;try{window.GAME&&window.GAME.store&&window.GAME.store.flush()}catch(e){}nho(K,Date.now());location.reload()}function found(){if(moi)return;moi=true;var g=window.GAME;if(g&&g.state!=='play')return reload();var w=!!g,id=setInterval(function(){if(doi)return clearInterval(id);var x=window.GAME;if(!x)return;if(!w&&x.state==='play'){w=true;return}if(!w||x.state==='home')reload()},1000)}function hoi(){hl=Date.now();return ask({v:'hoi'}).then(function(d){if(d&&d.ban&&d.ban!==B)found()})}function giu(){if(dg||moi||document.documentElement.dataset.kept)return;dg=true;(function loop(im,prev){if(im>=3||moi){dg=false;return}ask({v:'giu',ban:B,them:used()}).then(function(d){var con=d&&typeof d.con==='number'?d.con:-1;if(con===0){document.documentElement.dataset.kept='1';dg=false;return}if(con<0||con>=prev)setTimeout(function(){loop(im+1,prev)},4000);else loop(0,con)})})(0,1e9)}S.register('sw.js',{updateViaCache:'none'}).then(function(r){reg=r;if(r.waiting)r.waiting.postMessage('doi');r.addEventListener('updatefound',function(){var nw=r.installing;if(nw)nw.addEventListener('statechange',function(){if(nw.state==='installed'&&S.controller)hoi()})});return S.ready}).then(function(r){reg=r||reg;if(reg&&reg.active)reg.active.postMessage({v:'toi',ban:B});return hoi()}).then(giu).catch(function(){});function again(){if(document.hidden||moi||Date.now()-hl<60000)return;hoi().then(giu)}document.addEventListener('visibilitychange',again);addEventListener('pageshow',again);addEventListener('focus',again);addEventListener('online',again);setInterval(again,1200000)})()</script>
+</head><body>
+<canvas id="view"></canvas>
+<div id="ui">
+  <div id="hud" hidden>
+    <div class="top"><button class="k" data-a="pause" id="b_pause"></button><div id="task"><i id="task_i"></i><span id="task_t"></span></div><button class="k" data-a="cam" id="b_cam"></button></div>
+    <div class="row"><div id="dents"><i></i><i></i><i></i></div><div id="score">0</div></div>
+    <div id="mode" hidden></div>
+    <div id="gauge" hidden><div><b id="g_cm">0</b><span>cm</span></div><div><b id="g_deg">0</b><span>°</span></div></div>
+    <div id="tip" hidden><p></p></div>
+    <button id="story" data-a="story_ok" hidden></button>
+    <div id="side"><button class="k" data-a="rewind" id="b_rewind"></button><button class="k" data-a="hint" id="b_hint"></button></div>
+    <div id="wheel"><div id="rim"></div></div>
+    <div id="feet"><button id="gear"><b>D</b><b>R</b></button><div id="brake" class="pedal"><i></i></div><div id="gas" class="pedal"><i></i></div></div>
   </div>
-
-  <!-- 1. TITLE / HOME SCREEN OVERLAY (Never jumps straight into Stage 1!) -->
-  <section id="home-overlay" class="overlay-layer home-layer">
-    <header class="home-topbar">
-      <div class="coin-pill">🪙 <span id="home-coins">120</span></div>
-      <div class="top-actions">
-        <button id="btn-home-physlab" class="btn-3d btn-slate btn-sm" data-i18n="physics_lab_btn">Physics Lab</button>
-        <button id="btn-home-settings" class="btn-3d btn-amber btn-sm" aria-label="Settings">⚙️</button>
-      </div>
-    </header>
-
-    <div class="hero-brand">
-      <h1 class="game-logo" data-i18n="app_title">Bus Driver Tour</h1>
-      <p class="game-tagline" data-i18n="app_subtitle">Tight streets. Silk-smooth stops.</p>
-    </div>
-
-    <footer class="home-cta-stack">
-      <button id="btn-home-play" class="btn-3d btn-emerald btn-xl">
-        <span id="home-play-label">Play · #1 Hanoi Old Quarter</span>
-      </button>
-      <div class="home-sub-row">
-        <button id="btn-home-daily" class="btn-3d btn-sky btn-md" data-i18n="daily_btn">Daily Shift</button>
-        <button id="btn-home-stages" class="btn-3d btn-cream btn-md" data-i18n="stage_select">Select Route</button>
-      </div>
-    </footer>
-  </section>
-
-  <!-- 2. ACTIVE DRIVING HUD & TWO-THUMB ERGONOMIC CONTROLS -->
-  <section id="hud-overlay" class="overlay-layer hud-layer hidden">
-    <header class="hud-topbar">
-      <div class="hud-left-group">
-        <button id="btn-hud-home" class="btn-3d btn-slate btn-icon" aria-label="Home">🏠</button>
-        <button id="btn-hud-stage" class="btn-3d btn-cream btn-sm">#1 Hanoi Old Quarter ▾</button>
-      </div>
-
-      <div class="hud-center-banner">
-        <div id="hud-objective-text" class="objective-pill">🚏 Kneel & Board</div>
-        <div class="comfort-bar-wrap">
-          <span class="comfort-icon">☕</span>
-          <div class="comfort-track"><div id="hud-comfort-fill" class="comfort-fill"></div></div>
-          <span id="hud-score" class="score-readout">0</span>
-        </div>
-      </div>
-
-      <div class="hud-right-group">
-        <button id="btn-hud-camera" class="btn-3d btn-sky btn-sm">🎥 3/4</button>
-        <button id="btn-hud-rewind" class="btn-3d btn-amber btn-icon" title="Rewind 3s">⏪</button>
-        <button id="btn-hud-retry" class="btn-3d btn-coral btn-icon" title="Instant Retry">↻</button>
-        <button id="btn-hud-settings" class="btn-3d btn-slate btn-icon" title="Settings">⚙️</button>
-      </div>
-    </header>
-
-    <!-- Live Ultrasonic Centimetre & Tail-Swing Alerts -->
-    <div class="hud-alerts-stack">
-      <div id="hud-clearance-chip" class="alert-chip hidden" data-sev="safe">Clearance 24 cm</div>
-      <div id="hud-tailswing-chip" class="alert-chip alert-tail hidden">⚠️ Tail Swing 18 cm!</div>
-      <div id="hud-toast" class="toast-banner hidden"></div>
-    </div>
-
-    <!-- Bottom Two-Thumb Driving Deck -->
-    <div class="driving-deck">
-      <!-- Rotating Virtual Bus Steering Wheel -->
-      <div id="wheel-pad" class="wheel-zone">
-        <svg id="wheel-svg" viewBox="0 0 160 160" class="steering-svg">
-          <circle cx="80" cy="80" r="68" fill="none" stroke="#1e293b" stroke-width="16" />
-          <circle cx="80" cy="80" r="68" fill="none" stroke="#475569" stroke-width="9" stroke-dasharray="28 14" />
-          <!-- Top center orange alignment tape so driver always sees straight-ahead! -->
-          <rect x="74" y="5" width="12" height="16" rx="4" fill="#f97316" />
-          <line x1="20" y1="80" x2="140" y2="80" stroke="#334155" stroke-width="11" stroke-linecap="round" />
-          <line x1="80" y1="80" x2="80" y2="142" stroke="#334155" stroke-width="11" stroke-linecap="round" />
-          <circle cx="80" cy="80" r="21" fill="#1e293b" stroke="#94a3b8" stroke-width="3" />
-          <circle cx="80" cy="80" r="8" fill="#f59e0b" />
-        </svg>
-      </div>
-
-      <div class="telemetry-mini">
-        <span id="badge-gear" class="gear-pill" data-gear="D">D</span>
-        <span id="hud-speed" class="speed-text">0 km/h · 60 FPS</span>
-      </div>
-
-      <!-- Pedals Cluster: Dedicated Hold-to-Reverse + Service Brake + Analog Vertical-Slide Gas -->
-      <div class="pedals-zone">
-        <button id="btn-reverse" class="pedal-btn pedal-rev">
-          <strong>R</strong>
-          <small data-i18n="hud_hold_reverse">Hold Rev</small>
-        </button>
-        <button id="pedal-brake" class="pedal-btn pedal-brk">
-          <strong>STOP</strong>
-        </button>
-        <div id="pedal-gas" class="pedal-gas-track">
-          <div id="pedal-gas-fill" class="pedal-gas-fill"></div>
-          <span class="pedal-gas-label">GO ▲</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. CINEMATIC HIGHLIGHT REPLAY OVERLAY -->
-  <section id="replay-overlay" class="overlay-layer replay-layer hidden">
-    <div class="replay-badge">🎬 HIGHLIGHT REPLAY</div>
-    <button id="btn-replay-exit" class="btn-3d btn-cream btn-md">✕ Back to Logbook</button>
-  </section>
-
-  <!-- 4. SATIRICAL DRIVER'S DAILY LOGBOOK & SCRATCH BLUEPRINT -->
-  <section id="logbook-overlay" class="overlay-layer modal-backdrop hidden">
-    <div class="logbook-card">
-      <div class="logbook-header">
-        <div>
-          <h2 data-i18n="log_sheet_title">Driver's Inspection Sheet</h2>
-          <p id="log-rank-title" class="log-subtitle">★★★ · Millimeter Maestro</p>
-        </div>
-        <div id="log-stamp" class="ink-stamp" data-rank="S">S</div>
-      </div>
-
-      <canvas id="bus-blueprint-canvas" width="320" height="118" class="blueprint-canvas"></canvas>
-
-      <div class="logbook-metrics">
-        <div id="log-row-closest" class="log-metric">Closest Gap: 12 cm</div>
-        <div id="log-row-comfort" class="log-metric">Comfort: 96%</div>
-        <div id="log-row-reversals" class="log-metric">Reversals: 0 (Par 0)</div>
-        <div id="log-row-bill" class="log-metric">Repair Bill: $0</div>
-      </div>
-
-      <div class="log-score-banner">
-        <span>SCORE</span>
-        <strong id="log-total-score">1850</strong>
-      </div>
-
-      <div class="log-actions">
-        <button id="btn-log-replay" class="btn-3d btn-sky btn-sm" data-i18n="log_replay_highlight">🎬 Replay Tightest Turn</button>
-        <button id="btn-log-reward" class="btn-3d btn-amber btn-sm" data-i18n="log_reward_clear_bill">▶ Waive Repair Bill</button>
-      </div>
-      <div class="log-main-cta">
-        <button id="btn-log-retry" class="btn-3d btn-cream btn-md" data-i18n="log_drive_again">↻ Drive Again</button>
-        <button id="btn-log-next" class="btn-3d btn-emerald btn-md" data-i18n="log_next_stage">Next Route ➔</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. ROUTE & BUS SELECTOR MODAL -->
-  <section id="modal-stages" class="overlay-layer modal-backdrop hidden">
-    <div class="game-modal">
-      <div class="modal-head">
-        <h2 data-i18n="stage_select">Select Route</h2>
-        <button id="btn-close-stages" class="btn-3d btn-coral btn-icon">✕</button>
-      </div>
-      <div class="modal-body">
-        <h3 class="section-cap" data-i18n="bus_select">Select Coach</h3>
-        <div id="bus-cards-list" class="bus-grid"></div>
-        <h3 class="section-cap" data-i18n="stage_select">Select Route</h3>
-        <div id="stage-cards-list" class="stages-list"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. SETTINGS MODAL + (i) VERSION BUTTON -->
-  <section id="modal-settings" class="overlay-layer modal-backdrop hidden">
-    <div class="game-modal modal-compact">
-      <div class="modal-head">
-        <h2 data-i18n="settings_btn">Settings</h2>
-        <div class="head-right-btns">
-          <button id="btn-open-info" class="btn-3d btn-sky btn-icon" title="About & Version">i</button>
-          <button id="btn-close-settings" class="btn-3d btn-coral btn-icon">✕</button>
-        </div>
-      </div>
-      <div class="modal-body settings-rows">
-        <div class="set-row">
-          <span data-i18n="set_language">Language</span>
-          <select id="select-language" class="game-select"></select>
-        </div>
-        <div class="set-row">
-          <span data-i18n="set_sound">Sound</span>
-          <button id="btn-toggle-sound" class="btn-3d btn-cream btn-sm">🔊 ON</button>
-        </div>
-        <div class="set-row">
-          <span data-i18n="set_handedness">Controls Side</span>
-          <button id="btn-toggle-hand" class="btn-3d btn-cream btn-sm">Right-Hand Pedals</button>
-        </div>
-        <div class="set-row">
-          <span data-i18n="set_swept_guide">Swept Arc Guide</span>
-          <button id="btn-toggle-guide" class="btn-3d btn-cream btn-sm">ON</button>
-        </div>
-        <div class="set-row">
-          <span data-i18n="set_physics_mode">Vehicle Physics</span>
-          <select id="select-physics" class="game-select">
-            <option value="hybrid">Hybrid Ackermann + Air Susp.</option>
-            <option value="kinematic">Prototype A: Kinematic Bicycle</option>
-            <option value="raycast3d">Prototype B: 3D RaycastVehicle</option>
-          </select>
-        </div>
-        <p id="settings-version-line" class="version-footnote">Bus Driver Tour 0.1.0</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. INFO / VERSION MODAL -->
-  <section id="modal-info" class="overlay-layer modal-backdrop hidden">
-    <div class="game-modal modal-compact">
-      <div class="modal-head">
-        <h2>Info</h2>
-        <button id="btn-close-info" class="btn-3d btn-coral btn-icon">✕</button>
-      </div>
-      <div id="info-build-details" class="modal-body info-prose"></div>
-    </div>
-  </section>
-
-  <!-- 8. INTERACTIVE VEHICLE PHYSICS LAB MODAL -->
-  <section id="modal-physlab" class="overlay-layer modal-backdrop hidden">
-    <div class="game-modal">
-      <div class="modal-head">
-        <h2 data-i18n="physics_lab_btn">Physics Lab</h2>
-        <button id="btn-close-physlab" class="btn-3d btn-coral btn-icon">✕</button>
-      </div>
-      <div class="modal-body">
-        <p class="lab-desc">Switch live physics solver or run 120 Hz maneuvers comparing Ackermann Kinematic vs 3D RaycastVehicle:</p>
-        <div class="bus-grid">
-          <button id="btn-lab-hybrid" class="card-choice active"><strong>Hybrid Air-Bus</strong><span>0 cm drift + 3D Air Kneel</span></button>
-          <button id="btn-lab-kinematic" class="card-choice"><strong>Kinematic (A)</strong><span>Pure R = L/tan(δ)</span></button>
-          <button id="btn-lab-raycast" class="card-choice"><strong>Raycast 3D (B)</strong><span>cannon-es 6-DOF</span></button>
-        </div>
-        <button id="btn-run-bench" class="btn-3d btn-emerald btn-md" style="width:100%;margin:10px 0;">⚡ Run Head-to-Head Benchmark</button>
-        <div id="bench-results-table" class="bench-box">Click above to measure turning error, parking drift, hill hold & CPU µs/step.</div>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    /* iOS 26/27 legacy black-translucent bookmark guard (dai-ho.js) */
-    (() => {
-      const html = document.documentElement, probe = document.createElement('div');
-      probe.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)';
-      html.append(probe);
-      const look = () => html.classList.toggle('dai-ho', navigator.standalone === true && innerHeight > innerWidth && screen.height - innerHeight > 30 && parseFloat(getComputedStyle(probe).paddingTop) > 30);
-      look();
-      addEventListener('resize', look);
-    })();
-  </script>
-  <script src="./them-man-hinh.js" defer onload="if(window.A2HS){A2HS.banner({icon:'./icon-192.png',name:'Bus Driver Tour'});if(location.search.includes('sheet=install')&&A2HS.open){A2HS.open({icon:'./icon-192.png',name:'Bus Driver Tour'});history.replaceState(null,'',location.pathname);}}"></script>
-  <script>if('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
-  <script type="module" src="./bundle.js"></script>
-</body>
-</html>
+  <div id="pops"></div>
+  <div id="home" hidden></div>
+  <div id="sheet" hidden></div>
+  <div id="cover"><img src="ui/logo_sign.webp" alt="Bus Driver Tour" draggable="false"><div class="spin"></div><p id="cover_t"></p></div>
+</div>
+<script type="module" src="game.js"></script>
+</body></html>

@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://thanhpikachu-design.github.io/bus-driver-tour-privacy/

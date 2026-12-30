@@ -1,0 +1,14 @@
+Bus Driver Tour: Parking Game — Open Source Licences
+
+1. Three.js (MIT License)
+   Copyright (c) 2010-2026 three.js authors
+   https://github.com/mrdoob/three.js
+
+2. cannon-es / cannon.js raycast wheel algorithm reference (MIT License)
+   Copyright (c) 2015 cannon.js Authors
+   Copyright (c) 2020 Poimandres
+   https://github.com/pmndrs/cannon-es
+
+3. Nunito Font (SIL Open Font License 1.1)
+   Copyright (c) 2014 The Nunito Project Authors
+   Full OFL text bundled in font/Nunito-OFL.txt

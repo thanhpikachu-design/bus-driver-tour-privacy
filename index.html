@@ -1,53 +1,216 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="app-version" content="bdt-0.1.0-20261230" />
-  <meta property="og:title" content="Bus Driver Tour: Parking Game" />
-  <meta property="og:description" content="Steer long city buses through Hanoi, Tokyo, Istanbul & Marrakech tight corners and park to the centimeter!" />
-  <meta property="og:image" content="https://thanhpikachu-design.github.io/bus-driver-tour-privacy/assets/og.jpg" />
-  <link rel="icon" type="image/png" href="./assets/icon.png" />
-  <title>Bus Driver Tour: Parking Game — Play Free in Browser</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Bus Driver Tour: Parking Game — 3D City Bus Routes Across 5 Sunlit Cities</title>
+  <meta name="description" content="Drive multi-stop 3D city bus routes across Lisbon, Naples, Jaipur, Cartagena and Bangkok. Keep fragile cargo steady, obey intersections, kneel at the kerb, and collect Grandpa Teo's postcards.">
+  <meta name="theme-color" content="#FFF6E0">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bus Driver Tour: Parking Game">
+  <meta property="og:description" content="Master tight turns, moving trams & tuk-tuks, fragile cargo care, and kerbside kneeling across 5 vibrant cities. Play free right in your browser!">
+  <meta property="og:url" content="https://thanhpikachu-design.github.io/bus-driver-tour-privacy/">
+  <meta property="og:image" content="https://thanhpikachu-design.github.io/bus-driver-tour-privacy/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <style>
+    :root {
+      --cream: #FFF6E0;
+      --paper: #FFFBF0;
+      --navy: #17324D;
+      --navy-soft: #2C4A68;
+      --gold: #F7B71D;
+      --gold-deep: #D98E04;
+      --green: #3FAE6A;
+      --green-deep: #257E48;
+      --coral: #E95B48;
+      --line: rgba(23, 50, 77, 0.14);
+      --shadow: 0 14px 36px rgba(23, 50, 77, 0.12);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.55; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 56px; }
-    .hero { background: linear-gradient(145deg, #1e293b, #0f172a); border: 2px solid #334155; border-radius: 26px; padding: 32px 24px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
-    .icon { width: 92px; height: 92px; border-radius: 22px; border: 3px solid #fbbf24; margin-bottom: 12px; }
-    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4.5vw, 2.7rem); color: #fffbeb; }
-    .sub { margin: 0 auto 24px; max-width: 560px; color: #cbd5e1; font-size: 1.05rem; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 800; padding: 15px 28px; border-radius: 18px; font-size: 1.1rem; transition: transform .08s; }
-    .btn:active { transform: translateY(2px); }
-    .btn-play { background: linear-gradient(180deg, #34d399, #059669); color: #fff; border: 2px solid #064e3b; box-shadow: 0 5px 0 #064e3b; }
-    .btn-ios { background: linear-gradient(180deg, #38bdf8, #0284c7); color: #fff; border: 2px solid #0c4a6e; box-shadow: 0 5px 0 #0c4a6e; }
-    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
-    .shots img { width: 100%; border-radius: 18px; border: 2px solid #334155; }
-    footer { margin-top: 36px; text-align: center; color: #94a3b8; font-size: 0.9rem; }
-    footer a { color: #38bdf8; text-decoration: none; margin: 0 8px; }
+    body {
+      margin: 0;
+      font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(247, 183, 29, 0.24), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(63, 174, 106, 0.16), transparent 32%),
+        var(--cream);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 18px 56px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px; background: var(--paper); border: 2px solid var(--line);
+      border-radius: 18px; box-shadow: 0 6px 18px rgba(23, 50, 77, 0.06);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 4px 10px rgba(23, 50, 77, 0.18); }
+    .brand b { font-size: 1.05rem; letter-spacing: -0.01em; display: block; }
+    .brand small { font-size: 0.78rem; color: var(--navy-soft); font-weight: 700; }
+    .lang-btn {
+      border: 2px solid var(--navy); background: #fff; color: var(--navy);
+      font-weight: 800; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+    }
+    .hero {
+      margin-top: 24px; padding: 30px 26px; border-radius: 26px;
+      background: linear-gradient(155deg, #17324D 0%, #244C73 58%, #2E6A75 100%);
+      color: #FFF9EC; box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center;
+      border: 3px solid rgba(247, 183, 29, 0.55);
+    }
+    .hero-logo { max-width: 340px; width: 100%; height: auto; display: block; margin-bottom: 12px; filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28)); }
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(247, 183, 29, 0.22); border: 1px solid rgba(247, 183, 29, 0.65);
+      color: #FFE49E; font-size: 0.82rem; font-weight: 800; margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(1.55rem, 3vw, 2.2rem); line-height: 1.2; }
+    .hero p { margin: 0 0 20px; color: rgba(255, 249, 236, 0.9); font-size: 1rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 16px; font-weight: 900; font-size: 1rem;
+      text-decoration: none; border: 2px solid transparent; transition: transform 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-play {
+      background: linear-gradient(180deg, #4FCC7E, var(--green)); color: #fff;
+      box-shadow: 0 5px 0 var(--green-deep), 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+    .btn-ios {
+      background: linear-gradient(180deg, #FFD057, var(--gold)); color: var(--navy);
+      box-shadow: 0 5px 0 var(--gold-deep), 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+    .hero-shot {
+      background: rgba(255, 246, 224, 0.12); padding: 10px; border-radius: 22px;
+      border: 2px solid rgba(255, 246, 224, 0.25); text-align: center;
+    }
+    .hero-shot img { width: 100%; max-width: 280px; border-radius: 16px; display: block; margin: 0 auto; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+    h2 { margin: 38px 0 14px; font-size: 1.45rem; letter-spacing: -0.01em; }
+    .grid-feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--paper); border: 2px solid var(--line); border-radius: 20px;
+      padding: 18px; box-shadow: 0 6px 16px rgba(23, 50, 77, 0.06);
+    }
+    .card b { display: block; font-size: 1.04rem; margin-bottom: 6px; color: var(--navy); }
+    .card p { margin: 0; font-size: 0.92rem; color: var(--navy-soft); }
+    .cities { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .city {
+      background: var(--paper); border: 2px solid var(--line); border-radius: 18px; overflow: hidden;
+      box-shadow: 0 6px 16px rgba(23, 50, 77, 0.07);
+    }
+    .city img { width: 100%; height: 126px; object-fit: cover; display: block; }
+    .city div { padding: 11px 13px; }
+    .city b { display: block; font-size: 0.98rem; }
+    .city small { color: var(--navy-soft); font-size: 0.84rem; }
+    .story {
+      margin-top: 26px; padding: 22px 24px; border-radius: 22px;
+      background: #FFFDF7; border: 2px dashed rgba(217, 142, 4, 0.65);
+      display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center;
+    }
+    footer {
+      margin-top: 44px; padding-top: 20px; border-top: 2px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 0.88rem; color: var(--navy-soft);
+    }
+    footer a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; padding: 22px 18px; }
+      .story { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="./assets/icon.png" alt="Bus Driver Tour icon">
+        <div>
+          <b>Bus Driver Tour: Parking Game</b>
+          <small>v0.1.0 · WebGL2 3D · Offline PWA · 41 Languages</small>
+        </div>
+      </a>
+      <button class="lang-btn" id="langBtn" type="button">Tiếng Việt</button>
+    </header>
+
     <section class="hero">
-      <img src="./assets/icon.png" alt="Bus Driver Tour" class="icon" />
-      <h1>Bus Driver Tour: Parking Game</h1>
-      <p class="sub">Master Dual-Track Ackermann long-bus turning, rear overhang tail-swing, pneumatic kerb-stop kneeling, and millimeter bay parking across Hanoi, Tokyo, Istanbul &amp; Marrakech.</p>
-      <div class="cta-row">
-        <a class="btn btn-play" href="./play/">▶ Play 3D Web Prototype Now</a>
-        <a class="btn btn-ios" href="./play/?sheet=install">📲 Add to iPhone / iPad</a>
+      <div>
+        <span class="pill" data-en="v0.1.0 · 2 Tours · 10 Sunlit City Routes" data-vi="v0.1.0 · 2 Chặng Tour · 10 Tuyến Phố 3D">v0.1.0 · 2 Tours · 10 Sunlit City Routes</span>
+        <img class="hero-logo" src="./assets/logo.webp" alt="Bus Driver Tour: Parking Game">
+        <h1 data-en="Steer real city buses through tight sunlit turns, moving trams &amp; fragile cargo" data-vi="Cầm lái xe buýt 3D qua phố nắng, tàu điện di chuyển &amp; giữ hàng dễ vỡ nguyên vẹn">Steer real city buses through tight sunlit turns, moving trams &amp; fragile cargo</h1>
+        <p data-en="Follow Grandpa Teo's vintage route book across Lisbon, Naples, Jaipur, Cartagena and Bangkok. Watch your 1.4 m tail swing, kneel gently at every kerb, obey traffic lights, and unlock all 5 illustrated postcards." data-vi="Theo chân Lina và cuốn sổ tuyến của Ông Tèo qua Lisbon, Naples, Jaipur, Cartagena và Bangkok. Canh vẩy đuôi 1,4 m, hạ gầm khí nén sát lề, nhường đèn giao thông và sưu tầm đủ 5 bưu thiếp.">Follow Grandpa Teo's vintage route book across Lisbon, Naples, Jaipur, Cartagena and Bangkok. Watch your 1.4 m tail swing, kneel gently at every kerb, obey traffic lights, and unlock all 5 illustrated postcards.</p>
+        <div class="cta-row">
+          <a class="btn btn-play" href="./play/" data-en="▶ Play Free in Browser" data-vi="▶ Chơi ngay trên trình duyệt">▶ Play Free in Browser</a>
+          <a class="btn btn-ios" href="./play/?sheet=install" data-en="📲 Add to iPhone / iPad" data-vi="📲 Thêm vào Màn hình chính iPhone">📲 Add to iPhone / iPad</a>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <img src="./assets/screen_play.webp" alt="Bus Driver Tour Lisbon 3D gameplay">
       </div>
     </section>
-    <section class="shots">
-      <img src="./assets/screen_1.png" alt="Tokyo Yanaka Tight Turn" />
-      <img src="./assets/screen_2.png" alt="Marrakech Medina Gate" />
-      <img src="./assets/screen_3.png" alt="Night Depot Cabin View &amp; Dual Wing Mirrors" />
+
+    <h2 data-en="What makes Bus Driver Tour different" data-vi="Điểm khác biệt của Bus Driver Tour">What makes Bus Driver Tour different</h2>
+    <div class="grid-feat">
+      <div class="card">
+        <b data-en="📦 Fragile Cargo Care" data-vi="📦 Giữ hàng dễ vỡ 3 trạng thái">📦 Fragile Cargo Care</b>
+        <p data-en="Carry wedding dresses, guitars, birthday cakes, hot broth pots and Grandpa's logbook. Brake gently and corner smoothly to stay above 80% comfort." data-vi="Chở váy cưới, đàn guitar, bánh sinh nhật, nồi nước dùng nóng và sổ tay ông Tèo. Phanh êm, vào cua mượt để giữ độ êm trên 80%.">Carry wedding dresses, guitars, birthday cakes, hot broth pots and Grandpa's logbook. Brake gently and corner smoothly to stay above 80% comfort.</p>
+      </div>
+      <div class="card">
+        <b data-en="🚋 Living Traffic &amp; 3-Color Signals" data-vi="🚋 Giao thông sống &amp; Đèn ngã tư 3 màu">🚋 Living Traffic &amp; 3-Color Signals</b>
+        <p data-en="Share the streets with deterministic yellow trams, Italian vans, tuk-tuks and carriages that yield at red lights—and rewind 3 seconds cleanly any time." data-vi="Đi chung đường với tàu điện Lisbon, xe tải Naples, tuk-tuk Bangkok nhường đèn giao thông 3 màu—và tua lùi 3 giây khớp từng milimét.">Share the streets with deterministic yellow trams, Italian vans, tuk-tuks and carriages that yield at red lights—and rewind 3 seconds cleanly any time.</p>
+      </div>
+      <div class="card">
+        <b data-en="🪞 Cabin View (+20%) &amp; 3D Mirrors" data-vi="🪞 Góc lái buồng lái (+20%) &amp; Gương 3D">🪞 Cabin View (+20%) &amp; 3D Mirrors</b>
+        <p data-en="Switch between Follow, High, Top and First-Person Cabin with working wing mirrors and animated steering wheel for a +20% route score bonus." data-vi="Đổi 4 góc máy quay gồm buồng lái góc nhìn thứ nhất có gương chiếu hậu 3D và vô lăng xoay thật để nhận thưởng +20% điểm.">Switch between Follow, High, Top and First-Person Cabin with working wing mirrors and animated steering wheel for a +20% route score bonus.</p>
+      </div>
+      <div class="card">
+        <b data-en="🚌 Pneumatic Kneeling &amp; 3D Showroom" data-vi="🚌 Hạ gầm khí nén &amp; Sân xoay xe 3D">🚌 Pneumatic Kneeling &amp; 3D Showroom</b>
+        <p data-en="Lower the kerbside suspension with an air hiss as passengers board, and inspect unlocked city liveries on a sunlit marble &amp; compass turntable." data-vi="Xe tự nghiêng hạ gầm xì hơi đón khách sát lề, cùng sân xoay trưng bày 5 màu sơn thành phố trên bệ đá cẩm thạch la bàn.">Lower the kerbside suspension with an air hiss as passengers board, and inspect unlocked city liveries on a sunlit marble &amp; compass turntable.</p>
+      </div>
+    </div>
+
+    <h2 data-en="Five Sunlit Cities to Explore" data-vi="Năm thành phố rực nắng">Five Sunlit Cities to Explore</h2>
+    <div class="cities">
+      <div class="city"><img src="./assets/city_lisbon.webp" alt="Lisbon"><div><b>1. Lisbon</b><small data-en="Alfama hills, azulejo tiles &amp; yellow trams" data-vi="Dốc Alfama, gạch men xanh &amp; tàu điện vàng">Alfama hills, azulejo tiles &amp; yellow trams</small></div></div>
+      <div class="city"><img src="./assets/city_naples.webp" alt="Naples"><div><b>2. Naples</b><small data-en="Spaccanapoli pizzerias, laundry lines &amp; signals" data-vi="Phố bánh pizza, dây phơi &amp; ngã tư đèn đỏ">Spaccanapoli pizzerias, laundry lines &amp; signals</small></div></div>
+      <div class="city"><img src="./assets/city_jaipur.webp" alt="Jaipur"><div><b>3. Jaipur</b><small data-en="Pink City sandstone havelis &amp; auto-rickshaws" data-vi="Phố Hồng đá sa thạch &amp; xe lam ba bánh">Pink City sandstone havelis &amp; auto-rickshaws</small></div></div>
+      <div class="city"><img src="./assets/city_cartagena.webp" alt="Cartagena"><div><b>4. Cartagena</b><small data-en="Colonial balconies, bougainvillea &amp; carriages" data-vi="Ban công hoa giấy &amp; xe ngựa phố cổ">Colonial balconies, bougainvillea &amp; carriages</small></div></div>
+      <div class="city"><img src="./assets/city_bangkok.webp" alt="Bangkok"><div><b>5. Bangkok</b><small data-en="Dusk food lanes, neon shophouses &amp; tuk-tuks" data-vi="Phố ẩm thực hoàng hôn &amp; xe tuk-tuk">Dusk food lanes, neon shophouses &amp; tuk-tuks</small></div></div>
+    </div>
+
+    <section class="story">
+      <div>
+        <b data-en="📮 Grandpa Teo &amp; Lina's Postcard Logbook" data-vi="📮 Sổ tuyến &amp; Bưu thiếp của Ông Tèo và Lina">📮 Grandpa Teo &amp; Lina's Postcard Logbook</b>
+        <p style="margin:6px 0 0;color:var(--navy-soft)" data-en="Complete each city's route to stamp Grandpa Teo's leather logbook and unlock a handwritten postcard exchange between Lina and her grandfather." data-vi="Hoàn thành mỗi thành phố để đóng mộc sổ tuyến và mở khóa bưu thiếp viết tay đầy hài hước giữa hai ông cháu Lina và Ông Tèo.">Complete each city's route to stamp Grandpa Teo's leather logbook and unlock a handwritten postcard exchange between Lina and her grandfather.</p>
+      </div>
+      <a class="btn btn-play" href="./play/" data-en="Start Tour →" data-vi="Khởi hành ngay →">Start Tour →</a>
     </section>
+
     <footer>
-      <p>Version 0.1.0 (bdt-0.1.0-20261230) · Contact: <a href="mailto:thanhnm0001@gmail.com">thanhnm0001@gmail.com</a></p>
-      <p><a href="./privacy/">Privacy Policy</a> · <a href="https://thanhpikachu-design.github.io/">LBUtilities Games Studio</a></p>
+      <div>© 2026 Studio Mobile Apps · <strong>Bus Driver Tour: Parking Game</strong> (<code>com.thanhdesign.busdrivertour</code>)</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <a href="./play/">Play Web App</a>
+        <a href="./privacy/">Privacy Policy</a>
+        <a href="mailto:thanhnm0001@gmail.com">thanhnm0001@gmail.com</a>
+        <span>+85252405972</span>
+      </div>
     </footer>
   </div>
+  <script>
+    (function(){
+      var btn = document.getElementById('langBtn'), cur = /^vi/i.test(navigator.language || '') ? 'vi' : 'en';
+      function apply(l){
+        cur = l;
+        document.documentElement.lang = l;
+        btn.textContent = l === 'vi' ? 'English' : 'Tiếng Việt';
+        document.querySelectorAll('[data-' + l + ']').forEach(function(el){ el.innerHTML = el.getAttribute('data-' + l); });
+      }
+      btn.addEventListener('click', function(){ apply(cur === 'vi' ? 'en' : 'vi'); });
+      apply(cur);
+    })();
+  </script>
 </body>
 </html>
