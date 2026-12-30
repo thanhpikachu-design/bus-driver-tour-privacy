@@ -1,0 +1,24 @@
+{
+  "name": "Bus Driver Tour: Parking Game",
+  "short_name": "Bus Tour",
+  "description": "Steer long buses through tight world streets, kneel at kerb stops, and park to the centimeter.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1b2838",
+  "theme_color": "#1b2838",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

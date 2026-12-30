@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="app-version" content="bdt-0.1.0-20261230" />
+  <meta property="og:title" content="Bus Driver Tour: Parking Game" />
+  <meta property="og:description" content="Steer long city buses through Hanoi, Tokyo, Istanbul & Marrakech tight corners and park to the centimeter!" />
+  <meta property="og:image" content="https://thanhpikachu-design.github.io/bus-driver-tour-privacy/assets/og.jpg" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <title>Bus Driver Tour: Parking Game — Play Free in Browser</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0f172a; color: #f8fafc; line-height: 1.55; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 56px; }
+    .hero { background: linear-gradient(145deg, #1e293b, #0f172a); border: 2px solid #334155; border-radius: 26px; padding: 32px 24px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.45); }
+    .icon { width: 92px; height: 92px; border-radius: 22px; border: 3px solid #fbbf24; margin-bottom: 12px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4.5vw, 2.7rem); color: #fffbeb; }
+    .sub { margin: 0 auto 24px; max-width: 560px; color: #cbd5e1; font-size: 1.05rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 800; padding: 15px 28px; border-radius: 18px; font-size: 1.1rem; transition: transform .08s; }
+    .btn:active { transform: translateY(2px); }
+    .btn-play { background: linear-gradient(180deg, #34d399, #059669); color: #fff; border: 2px solid #064e3b; box-shadow: 0 5px 0 #064e3b; }
+    .btn-ios { background: linear-gradient(180deg, #38bdf8, #0284c7); color: #fff; border: 2px solid #0c4a6e; box-shadow: 0 5px 0 #0c4a6e; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 28px; }
+    .shots img { width: 100%; border-radius: 18px; border: 2px solid #334155; }
+    footer { margin-top: 36px; text-align: center; color: #94a3b8; font-size: 0.9rem; }
+    footer a { color: #38bdf8; text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img src="./assets/icon.png" alt="Bus Driver Tour" class="icon" />
+      <h1>Bus Driver Tour: Parking Game</h1>
+      <p class="sub">Master Dual-Track Ackermann long-bus turning, rear overhang tail-swing, pneumatic kerb-stop kneeling, and millimeter bay parking across Hanoi, Tokyo, Istanbul &amp; Marrakech.</p>
+      <div class="cta-row">
+        <a class="btn btn-play" href="./play/">▶ Play 3D Web Prototype Now</a>
+        <a class="btn btn-ios" href="./play/?sheet=install">📲 Add to iPhone / iPad</a>
+      </div>
+    </section>
+    <section class="shots">
+      <img src="./assets/screen_1.png" alt="Tokyo Yanaka Tight Turn" />
+      <img src="./assets/screen_2.png" alt="Marrakech Medina Gate" />
+      <img src="./assets/screen_3.png" alt="Night Depot Cabin View &amp; Dual Wing Mirrors" />
+    </section>
+    <footer>
+      <p>Version 0.1.0 (bdt-0.1.0-20261230) · Contact: <a href="mailto:thanhnm0001@gmail.com">thanhnm0001@gmail.com</a></p>
+      <p><a href="./privacy/">Privacy Policy</a> · <a href="https://thanhpikachu-design.github.io/">LBUtilities Games Studio</a></p>
+    </footer>
+  </div>
+</body>
+</html>
